@@ -1,0 +1,131 @@
+:root {
+  --bg: #111;
+  --fg: #fff;
+  --clock-bg: radial-gradient(#333, #000);
+  --digit-color: #fff;
+}
+
+body.light {
+  --bg: #f0f0f0;
+  --fg: #111;
+  --clock-bg: radial-gradient(#fff, #ccc);
+  --digit-color: #111;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  text-align: center;
+}
+
+.clock {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border: 10px solid var(--fg);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background: var(--clock-bg);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  transform: translate(-50%, 0) rotate(90deg);
+  border-radius: 6px;
+}
+
+.hour {
+  width: 6px;
+  height: 70px;
+  background-color: var(--fg);
+  z-index: 3;
+}
+
+.minute {
+  width: 4px;
+  height: 100px;
+  background-color: var(--fg);
+  z-index: 2;
+}
+
+.second {
+  width: 2px;
+  height: 120px;
+  background-color: red;
+  z-index: 1;
+}
+
+.center-point {
+  width: 14px;
+  height: 14px;
+  background-color: red;
+  border: 2px solid white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+}
+
+/* Clock Numbers (aligned perfectly around the circle) */
+.number {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  line-height: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--digit-color);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.number.n1  { transform: translate(-50%, -50%) rotate(30deg)  translateY(-130px) rotate(-30deg); }
+.number.n2  { transform: translate(-50%, -50%) rotate(60deg)  translateY(-130px) rotate(-60deg); }
+.number.n3  { transform: translate(-50%, -50%) rotate(90deg)  translateY(-130px) rotate(-90deg); }
+.number.n4  { transform: translate(-50%, -50%) rotate(120deg) translateY(-130px) rotate(-120deg); }
+.number.n5  { transform: translate(-50%, -50%) rotate(150deg) translateY(-130px) rotate(-150deg); }
+.number.n6  { transform: translate(-50%, -50%) rotate(180deg) translateY(-130px) rotate(-180deg); }
+.number.n7  { transform: translate(-50%, -50%) rotate(210deg) translateY(-130px) rotate(-210deg); }
+.number.n8  { transform: translate(-50%, -50%) rotate(240deg) translateY(-130px) rotate(-240deg); }
+.number.n9  { transform: translate(-50%, -50%) rotate(270deg) translateY(-130px) rotate(-270deg); }
+.number.n10 { transform: translate(-50%, -50%) rotate(300deg) translateY(-130px) rotate(-300deg); }
+.number.n11 { transform: translate(-50%, -50%) rotate(330deg) translateY(-130px) rotate(-330deg); }
+.number.n12 { transform: translate(-50%, -50%) rotate(0deg)   translateY(-130px) rotate(0deg); }
+
+.digital {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  background-color: var(--fg);
+  color: var(--bg);
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
